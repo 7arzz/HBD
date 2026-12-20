@@ -2,142 +2,21 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <title>Happy Birthday [nama] ✨</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A special birthday surprise for [nama] 🎂" />
-
-    <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <title>Happy Birthday [nama]</title>
+    <meta name="description" content="A special birthday surprise for [nama]" />
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
   <body>
-    <!-- Particle canvas -->
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- Progress dots -->
-    <div class="progress-dots" id="progress-dots">
-      <div class="dot active" data-section="opening" onclick="goToSection('opening')"></div>
-      <div class="dot" data-section="gift"    onclick="goToSection('gift')"></div>
-      <div class="dot" data-section="heart"   onclick="goToSection('heart')"></div>
-      <div class="dot" data-section="closing" onclick="goToSection('closing')"></div>
-    </div>
-
-    <!-- ══ OPENING ══════════════════════════════ -->
-    <section id="opening" class="section active">
-      <span class="badge" id="date-badge" data-aos="fade-down">🎂 January 31 · Special Day</span>
-      <h1 data-aos="fade-up" data-aos-delay="100" id="user-name">
-        Happy Birthday<br/>[nama] 🌸
-      </h1>
-      <p data-aos="fade-up" data-aos-delay="250">
-        Udah nambah umur aja nihh...<br/>
-        Semoga semua doa-doamu terkabul ya 💕
-      </p>
-      <button
-        class="btn-primary"
-        onclick="goToSection('gift')"
-        data-aos="zoom-in"
-        data-aos-delay="400"
-      >
-        Buka Sesuatu ✨
-      </button>
-    </section>
-
-    <!-- ══ GIFT ══════════════════════════════════ -->
-    <section id="gift" class="section">
-      <p data-aos="fade-down">Ada sesuatu yang spesial buat kamu 🎁</p>
-
-      <div class="gift-box" id="giftBox" onclick="openGift()">
-        <div class="gift-sparkles">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <div class="gift-bow">
-          <div class="bow-left"></div>
-          <div class="bow-right"></div>
-          <div class="bow-center"></div>
-        </div>
-        <div class="gift-lid"></div>
-        <div class="gift-ribbon vertical"></div>
-        <div class="gift-ribbon horizontal"></div>
-        <div class="gift-body">
-          <div class="gift-glow"></div>
-        </div>
-      </div>
-
-      <span class="hint">klik kotak hadiahnya 🎁</span>
-    </section>
-
-    <!-- ══ HEART ══════════════════════════════════ -->
-    <section id="heart" class="section">
-      <span class="heart-icon" data-aos="zoom-in">❤️</span>
-
-      <div class="calendar-full" data-aos="fade-up" data-aos-delay="100">
-        <div class="calendar-title" id="calendar-title">January 2025</div>
-        <div class="calendar-grid">
-          <!-- Header -->
-          <div class="day">Sun</div>
-          <div class="day">Mon</div>
-          <div class="day">Tue</div>
-          <div class="day">Wed</div>
-          <div class="day">Thu</div>
-          <div class="day">Fri</div>
-          <div class="day">Sat</div>
-          <!-- Empty before Wed Jan 1 -->
-          <span></span>
-          <span></span>
-          <span></span>
-          <!-- Dates -->
-          <span>1</span><span>2</span><span>3</span><span>4</span>
-          <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
-          <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
-          <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
-          <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
-          <!-- Special day -->
-          <span class="special" id="calendar-special">31 ❤️</span>
-        </div>
-      </div>
-
-      <h2 data-aos="fade-up">Hari ini pasti spesial banget ya</h2>
-      <p data-aos="fade-up" data-aos-delay="100">
-        Maaf ya aku kasih hadiahnya telat...<br/>
-        tapi niatnya selalu yang terbaik buat kamu 💕
-      </p>
-
-      <!-- Dana surprise (hidden) -->
-      <div id="danaSurprise" class="hidden" data-aos="fade-up">
-        <h3>🎉 Surprise kecil</h3>
-        <p>Bukan soal jumlahnya,<br/>tapi niatnya.</p>
-      </div>
-
-      <div class="heart-actions" data-aos="fade-up" data-aos-delay="200">
-        <a href="love.html" class="btn-open">
-          💌 Buka Pesan
-        </a>
-      </div>
-    </section>
-
-    <!-- ══ CLOSING ═════════════════════════════════ -->
-    <section id="closing" class="section">
-      <div class="closing-card" data-aos="fade-up">
-        <p>
-          Semoga hidup selalu<br/>
-          lembut ke kamu.<br/><br/>
-          Tetap jadi versi terbaik<br/>
-          dari dirimu sendiri.<br/><br/>
-          Dan jangan lupa...<br/>
-          kamu itu berharga. ❤️
-        </p>
-        <span class="author">— dari seseorang yang peduli</span>
-      </div>
-    </section>
-
-    <!-- ══ SCRIPTS ══════════════════════════════════ -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="script.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

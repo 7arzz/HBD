@@ -1,95 +1,78 @@
-# 🎂 Happy Birthday Digital Card — Premium Edition
+# Happy Birthday Digital Card — React Edition
 
-Pilihan terbaik untuk memberikan kejutan ulang tahun yang cantik, romantis, dan interaktif. Proyek ini telah di-upgrade dengan visual premium, efek animasi halus, dan kemudahan kustomisasi.
+Kartu ucapan ulang tahun digital interaktif yang telah dikonversi ke **React + Vite** dengan nuansa warna mewah:
 
----
-
-## ✨ Fitur Unggulan
-
-- 🎁 **Premium Gift Box**: Kotak hadiah dengan visual 3D, animasi buka yang fantastis, efek kilauan (sparkles), dan getaran layar (screen shake) saat dibuka.
-- ❤️ **Magical Heart Animation**: Animasi hati besar yang terbentuk dari ratusan teks *"I love you"* yang menari-nari.
-- 💌 **Interactive Love Letters**: Puluhan kartu pesan yang bisa digeser (swipe di HP atau klik tombol) dengan progress bar di bagian bawah.
-- 📅 **Custom Calendar**: Kalender estetik yang menandai hari spesial sang penerima.
-- ✨ **Floating Particles**: Efek partikel cahaya yang memberikan kesan romantis dan hidup.
-- 📱 **Fully Responsive**: Tampilan sempurna di semua jenis perangkat (iPhone, Android, Tablet, hingga Desktop).
+- **Champagne Beige**: `#F2E5C6`
+- **Sand Gold**: `#F2D9A0`
+- **Burgundy**: `#75162D`
+- **Dark Maroon**: `#560B18`
+- **Deep Wine**: `#3B010B`
 
 ---
 
-## 🚀 Cara Membuka Proyek
+## Fitur Utama
 
-Cukup buka file `index.html` menggunakan browser pilihan Anda (Chrome, Edge, Safari, atau Firefox).
-
-> **Penting:** Tidak perlu menginstal aplikasi tambahan apapun. Pastikan Anda memiliki koneksi internet saat pertama kali membuka untuk memuat font dan animasi premium.
+- **Opening Editorial**: Header tanggal elegan dengan garis tipografi Sand Gold (tanpa badge).
+- **Gift Box 3D**: Kotak hadiah Burgundy/Dark Maroon dengan pita Sand Gold, kilauan, getaran layar, dan confetti.
+- **Interactive Calendar**: Kalender otomatis sesuai tahun & bulan di konfigurasi, dengan tombol tanggal spesial untuk memunculkan kejutan kecil.
+- **Closing Letter Card**: Kartu penutup berbingkai garis tipis emas yang rapi.
+- **Love Letter View**: Animasi hujan hati & formasi hati `"I love you"` dengan kartu pesan interaktif (klik tombol, panah keyboard, atau swipe di HP).
+- **Responsive Design**: Nyaman dibuka di desktop, tablet, maupun ponsel.
 
 ---
 
-## ✏️ Panduan Kustomisasi (Sangat Mudah!)
+## Menjalankan Proyek
 
-Anda tidak perlu mencari-cari teks di ratusan baris kode. Cukup ubah bagian **CONFIG** di dua file berikut:
+```bash
+npm install
+npm run dev
+```
 
-### 1. Mengubah Nama & Tanggal Utama
-Buka file **`script.js`** dan temukan bagian ini di paling atas:
+Untuk build produksi:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Kustomisasi
+
+Semua teks, nama, tanggal, kalender, dan daftar pesan terpusat di [src/config.js](src/config.js):
 
 ```javascript
-const CONFIG = {
-  name: "Nama Lengkap",      // Ganti dengan nama lengkap target
-  nickname: "Nama Panggilan", // Ganti dengan nama panggilan (akan muncul di judul)
-  date: "January 31",        // Tanggal yang muncul di badge atas
-  monthYear: "January 2025",  // Judul bulan yang muncul di atas kalender
-  specialDay: 31,            // Angka tanggal yang ingin ditandai (angka saja)
+export const CONFIG = {
+  name: "[nama]",
+  nickname: "[nama]",
+  date: "January 31",
+  monthYear: "January 2025",
+  year: 2025,
+  monthIndex: 0, // 0 = Januari, 1 = Februari, dst.
+  specialDay: 31,
+  author: "dari seseorang yang peduli",
 };
 ```
 
-### 2. Mengubah Nama di Halaman Pesan (Surprise Part)
-Buka file **`love.html`** dan temukan bagian ini di dalam tag `<script>` (sekitar baris 517):
+---
 
-```javascript
-const CONFIG = {
-  name: "Nama Kamu", // Ganti dengan nama si dia agar masuk ke dalam kalimat pesan
-};
+## Struktur Proyek
+
+```text
+index.html
+package.json
+vite.config.js
+src/
+  main.jsx
+  App.jsx
+  config.js
+  index.css
+  components/
+    ParticleCanvas.jsx
+    ProgressDots.jsx
+    OpeningSection.jsx
+    GiftSection.jsx
+    HeartSection.jsx
+    ClosingSection.jsx
+    LovePage.jsx
 ```
-
-### 3. Mengubah atau Menulis Pesan Sendiri
-Di file **`love.html`**, Anda bisa bebas mengubah teks di dalam `const MESSAGES`. Gunakan `<br/>` jika ingin membuat baris baru dalam satu kartu pesan.
-
----
-
-## 📁 Struktur File
-
-- `index.html` : Halaman utama (Opening, Hadiah, Kalender, & Penutup).
-- `love.html` : Halaman kejutan (Animasi Hati & Surat Cinta).
-- `style.css` : File pengaturan tampilan, warna, dan animasi.
-- `script.js` : File logika utama dan konfigurasi data.
-- `README.md` : Panduan penggunaan ini.
-
----
-
-## 🌐 Cara Membagikan (Online)
-
-Agar bisa dibuka langsung dari HP oleh orang yang Anda sayangi, Anda bisa meng-upload folder ini secara gratis ke:
-1. **Netlify Drop** (Tinggal drag & drop folder, langsung dapat link).
-2. **GitHub Pages**.
-3. **Vercel**.
-
----
-
-## ❓ FAQ (Pertanyaan Umum)
-
-**Q: Apakah saya bisa mengganti warna temanya?**  
-A: Bisa. Anda bisa membuka `style.css` dan mengubah nilai `--pink` di bagian `:root`.
-
-**Q: Animasi hatinya kok belum muncul?**  
-A: Tunggu sekitar 8-10 detik setelah masuk ke halaman `love.html`. Hati akan terbentuk secara otomatis setelah hujan jantung selesai.
-
-**Q: Mengapa tidak ada suaranya?**  
-A: Fitur musik telah dihapus dalam versi upgrade ini untuk memastikan kompatibilitas penuh di semua browser HP. Jika ingin menambahkan musik, Anda bisa mengintegrasikannya secara manual.
-
----
-
-## 💬 Butuh Bantuan Lanjutan?
-
-Jika Anda mengalami kesulitan teknis yang tidak dijelaskan di sini, silakan hubungi penjual melalui platform tempat Anda membeli produk ini. Kami siap membantu agar kejutan Anda berjalan lancar!
-
----
-
-*Dibuat dengan ❤️ untuk momen spesial Anda.*
